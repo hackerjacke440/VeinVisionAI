@@ -1,25 +1,28 @@
 # DEVLOG
 
-## 2026-11-24 initial native scaffold
-**Build result: NOT BUILT.** The authoring sandbox had no Android SDK and could not reach Maven/Google repositories
-(Gradle plugin resolution failed), so nothing was compiled and no tests were run.
-**Test results: none executed.** **Device tests: none** (not installed on a Galaxy A36). **Performance: none measured.**
+## 2026-11-24 — Initial Native Scaffold
+
+- **Build result:** NOT BUILT (authoring sandbox had no Android SDK and could not reach Maven/Google repositories; Gradle plugin resolution failed).
+- **Test results:** None executed.
+- **Device tests:** None (not yet installed on a Galaxy A36).
+- **Performance:** None measured.
 
 ### Written (source only, unverified)
-- `:core` quality metrics (mean/histogram, under/over-exposed fraction, variance of Laplacian, frame-to-frame MAD,
-  YCrCb skin coverage with validity rule), assessor with reasons, overlay gate (POOR -> original), latency stats (warm-up, mean, median, p95), FPS meter, benchmark report text.
-- `:app` CameraX Preview + ImageAnalysis (RGBA, keep-latest) + ImageCapture, zoom, exposure comp., AWB lock (only if reported), lens toggle, camera state/error display.
-- OpenCV pipeline: green channel, brightness/contrast, normalize, Gaussian/median denoise, CLAHE, multiscale Hessian vesselness, threshold, overlay; per-stage timings.
-- Five screens (SCAN, SESSIONS, MODELS, HARDWARE, SETTINGS), local capture storage, threshold/processing persistence.
-- Unit tests (core, JVM) and instrumented pipeline tests (synthetic images only), manual device checklist.
+
+- **`:core` module:** Quality metrics (mean/histogram, under/over-exposed fraction, variance of Laplacian, frame-to-frame MAD, YCrCb skin coverage with validity rule), assessor with reasons, overlay gate (`POOR` -> original), latency stats (warm-up, mean, median, p95), FPS meter, and benchmark report text.
+- **`:app` module:** CameraX `Preview` + `ImageAnalysis` (RGBA, keep-latest) + `ImageCapture`, zoom, exposure compensation, AWB lock (only if reported), lens toggle, and camera state/error display.
+- **OpenCV pipeline:** Green channel extraction, brightness/contrast, normalization, Gaussian/median denoise, CLAHE, multiscale Hessian vesselness, thresholding, overlay rendering, and per-stage timings.
+- **UI & storage:** Five screens (`SCAN`, `SESSIONS`, `MODELS`, `HARDWARE`, `SETTINGS`), local capture storage, and threshold/processing persistence.
+- **Testing:** JVM unit tests (`:core`), instrumented pipeline tests (synthetic images only), and a manual device test checklist.
 
 ### Known limitations / pending
-- Everything above is unverified; expect compile errors on first build (versions in libs.versions.toml unresolved).
-- Per-frame allocations remain (new Bitmap per processed frame, some temporary Mats); not profiled or optimised.
-- Vesselness c-parameter is frame-adaptive (0.5 * max structure per scale); behaviour on real skin images unknown.
-- Skin coverage is a fixed YCrCb colour rule, lighting dependent. Quality thresholds are engineering guesses awaiting calibration.
-- Latency counts frames where the pipeline ran only; ORIGINAL view does not run the pipeline.
-- Camera-pipeline integration tests (lifecycle, capture, error handling) are manual only (see docs/DEVICE_TEST_CHECKLIST.md).
-- Portrait only. Compile/target SDK 35 (Android 15); Android 16 not targeted yet.
-- No NIR/UVC code, no AI model or inference runtime (by design).
-- Original Expo prototype was not inspected (docs/AUDIT.md).
+
+- Everything above is unverified; expect compile errors on the first build (versions in `gradle/libs.versions.toml` are unresolved).
+- Per-frame allocations remain (new `Bitmap` per processed frame and temporary `Mat` objects); not yet profiled or optimized.
+- Vesselness `c`-parameter is frame-adaptive (`0.5 * max structure` per scale); behavior on real skin images is unknown.
+- Skin coverage uses a fixed YCrCb color rule (lighting-dependent), and quality thresholds are engineering estimates awaiting calibration.
+- Latency measurements only count frames where the pipeline runs (`ORIGINAL` view bypasses the pipeline).
+- Camera-pipeline integration tests (lifecycle, capture, error handling) are manual only (see `docs/DEVICE_TEST_CHECKLIST.md`).
+- Portrait orientation only; compile/target SDK 35 (Android 15), with Android 16 not yet targeted.
+- No NIR/UVC support and no AI model or inference runtime (by design).
+- Original Expo prototype was not inspected (see `docs/AUDIT.md`).
