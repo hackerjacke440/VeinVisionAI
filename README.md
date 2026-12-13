@@ -7,6 +7,11 @@ Native Android (Kotlin, Jetpack Compose, CameraX, OpenCV) vein-pattern visualiza
 
 **Status:** Source written — not yet built or tested on a device (see `DEVLOG.md`).
 
+## Modules
+
+- **`:core`** — Frame quality metrics, YCrCb skin coverage rules, overlay gating, latency statistics, and FPS metering.
+- **`:app`** — CameraX preview/analysis/capture pipeline, OpenCV vesselness processing, and Compose UI (`SCAN`, `SESSIONS`, `MODELS`, `HARDWARE`, `SETTINGS`).
+
 ## Build
 
 Requires Android Studio / Android SDK 35 and network access to Google and Maven Central:
@@ -19,6 +24,9 @@ gradle wrapper --gradle-version 8.9
 ./gradlew :app:assembleDebug               # Debug APK -> app/build/outputs/apk/debug/
 ./gradlew :app:connectedDebugAndroidTest   # OpenCV pipeline tests (requires a device or emulator)
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+> **Note:** Library versions in `gradle/libs.versions.toml` were chosen without resolving them; bump if Gradle sync reports any conflicts.
 
 ## Layout
 - `core/` pure Kotlin/JVM: quality metrics, assessor, view gate, latency/FPS, processing config. Unit-testable without Android.
