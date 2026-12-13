@@ -25,7 +25,6 @@ gradle wrapper --gradle-version 8.9
 ./gradlew :app:connectedDebugAndroidTest   # OpenCV pipeline tests (requires a device or emulator)
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-
 > **Note:** Library versions in `gradle/libs.versions.toml` were chosen without resolving them; bump if Gradle sync reports any conflicts.
 
 ## Layout
