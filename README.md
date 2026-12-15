@@ -33,3 +33,4 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - `core/` pure Kotlin/JVM: quality metrics, assessor, view gate, latency/FPS, processing config. Unit-testable without Android.
 - `app/` Android: CameraX controller, FrameAnalyzer, OpenCV `VesselnessPipeline`, Compose UI (SCAN, SESSIONS, MODELS, HARDWARE, SETTINGS).
 - `docs/` AUDIT.md, decisions/, DEVICE_TEST_CHECKLIST.md.
+<!-- YOLO achievement test commit -->
