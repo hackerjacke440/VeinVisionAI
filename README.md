@@ -29,6 +29,32 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 <!-- YOLO achievement test commit -->
 > **Note:** Library versions in `gradle/libs.versions.toml` were chosen without resolving them; bump if Gradle sync reports any conflicts.
 
+## Research Scope and Validation
+
+VeinVision AI explores smartphone-based visualization of superficial vein patterns using camera-based image processing.
+
+The research prototype focuses on:
+
+- **Image acquisition:** CameraX-based frame capture and analysis.
+- **Image processing:** OpenCV-based vesselness enhancement.
+- **Frame quality:** Skin coverage and image-quality assessment.
+- **Visualization control:** Overlay gating based on processing conditions.
+- **Performance monitoring:** Frame rate and processing-latency statistics.
+
+### Validation Priorities
+
+The prototype should be evaluated in the following areas:
+
+1. Image quality and consistency under different lighting conditions.
+2. Stability of vein-pattern visualization across different skin appearances.
+3. Processing latency and frame-rate performance.
+4. Reliability of camera acquisition and analysis.
+5. Device compatibility and resource consumption.
+
+All results should be documented in the project development log and device-testing checklist.
+
+**Research limitation:** These objectives are experimental. No diagnostic accuracy, clinical effectiveness, or suitability for vascular access has been established.
+
 ## Layout
 - `core/` pure Kotlin/JVM: quality metrics, assessor, view gate, latency/FPS, processing config. Unit-testable without Android.
 - `app/` Android: CameraX controller, FrameAnalyzer, OpenCV `VesselnessPipeline`, Compose UI (SCAN, SESSIONS, MODELS, HARDWARE, SETTINGS).
