@@ -54,7 +54,7 @@ The prototype should be evaluated in the following areas:
 All results should be documented in the project development log and device-testing checklist.
 
 **Research limitation:** These objectives are experimental. No diagnostic accuracy, clinical effectiveness, or suitability for vascular access has been established.
-
+Co-authored-by: HackerJackeProject <eljihanibilal@gmail.com>
 ## Layout
 - `core/` pure Kotlin/JVM: quality metrics, assessor, view gate, latency/FPS, processing config. Unit-testable without Android.
 - `app/` Android: CameraX controller, FrameAnalyzer, OpenCV `VesselnessPipeline`, Compose UI (SCAN, SESSIONS, MODELS, HARDWARE, SETTINGS).
